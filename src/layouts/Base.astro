@@ -1,0 +1,42 @@
+---
+import Logo from '../components/Logo.astro';
+import '../styles/global.css';
+const { title = 'Conect4 · Eres el resultado de las personas más cercanas a ti', description = 'Herramientas de numerología y bienestar para evaluar tus relaciones cercanas y conectar con quienes te ayudan a crecer.' } = Astro.props;
+---
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title><meta name="description" content={description}>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content={title}><meta property="og:description" content={description}>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap">
+</head>
+<body>
+<header style="padding:20px 5%;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(240,235,225,.08)">
+  <a href="/" style="display:flex;align-items:center;gap:10px;color:var(--cream)" aria-label="Conect4, inicio"><Logo /><span style="font-size:22px;font-weight:600">Conect4</span></a>
+  <nav aria-label="Principal" style="display:flex;flex-wrap:wrap;gap:24px;font-size:15px">
+    <a href="/#pilares" style="color:#C9CCD3">Los 4 pilares</a>
+    <a href="/#herramientas" style="color:#C9CCD3">Herramientas</a>
+    <a href="/#conceptos" style="color:#C9CCD3">Conceptos</a>
+    <a href="/#cursos" style="color:#C9CCD3">Cursos</a>
+    <a href="/#rocio" style="color:#C9CCD3">Sobre mí</a>
+  </nav>
+  <a class="btn" href="/herramientas/circulo-de-4" style="padding:12px 20px;font-size:15px">Haz tu mapa</a>
+</header>
+<main><slot /></main>
+<footer style="padding:64px 5% 40px;border-top:1px solid var(--line)">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between">
+    <div style="flex:1 1 280px"><p style="margin:0;font-size:22px;font-weight:600">Conect4</p><p style="margin:8px 0 0;color:var(--muted);font-size:15px">Eres el resultado de las personas más cercanas a ti.</p></div>
+    <nav aria-label="Pie" style="flex:0 1 200px;display:flex;flex-direction:column;gap:10px;font-size:15px">
+      <a href="/herramientas/circulo-de-4" style="color:#C9CCD3">Círculo de 4</a><a href="/herramientas/compatibilidad" style="color:#C9CCD3">Compatibilidad</a><a href="/#cursos" style="color:#C9CCD3">Cursos</a><a href="/privacidad" style="color:#C9CCD3">Aviso de privacidad</a>
+    </nav>
+    <a href="https://www.alveus.capital/" style="flex:0 1 340px;background:var(--cream);color:var(--night);border-radius:14px;padding:18px 22px;display:flex;align-items:center;gap:10px;font-size:14px">
+      <span>Parte de La Colmena de</span><strong style="font-size:16px">Alveus Capital</strong>
+    </a>
+  </div>
+  <p class="wrap note" style="margin-top:40px">La numerología y los contenidos de bienestar de Conect4 son herramientas de reflexión y autoconocimiento. No sustituyen la atención de un profesional de la salud ni prometen resultados. © {new Date().getFullYear()} Conect4.</p>
+</footer>
+</body>
+</html>

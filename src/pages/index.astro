@@ -1,0 +1,150 @@
+---
+import Base from '../layouts/Base.astro';
+const pasos = [
+  ['01','Mira','Quiénes son tus 4 personas más cercanas hoy.'],
+  ['02','Evalúa','Qué relación te impulsa, te sostiene o te drena.'],
+  ['03','Ordena','Dónde poner tu tiempo, tus límites y tu energía.'],
+  ['04','Conecta','Con las personas que te ayudan a crecer.'],
+];
+const pilares = [
+  { t:'Números', d:'Numerología pitagórica para entender tu camino de vida y cómo se combina con el de otras personas.', l:'Calcula tu compatibilidad', h:'/herramientas/compatibilidad', icon:'<text x="22" y="26" text-anchor="middle" font-size="16" font-weight="600" fill="#D7B46A" font-family="Inter Tight,sans-serif">4</text>' },
+  { t:'Cuerpo', d:'Descanso, movimiento y la energía que te dejan las personas con quienes convives.', l:'Chequeo de energía (próximamente)', h:'/#herramientas', icon:'<circle cx="22" cy="20" r="7" fill="none" stroke="#D7B46A" stroke-width="2.5"/>' },
+  { t:'Mente', d:'Los patrones que repites en tus relaciones, tus límites y la forma en que te comunicas.', l:'Diálogo interno (próximamente)', h:'/#herramientas', icon:'<path d="M14 20 Q22 10 30 20 Q22 30 14 20Z" fill="none" stroke="#D7B46A" stroke-width="2.5"/>' },
+  { t:'Espíritu', d:'Valores, propósito y las personas que comparten el rumbo que quieres tomar.', l:'Brújula de propósito (próximamente)', h:'/#herramientas', icon:'<path d="M22 10 L30 26 L14 26 Z" fill="#D7B46A"/>' },
+];
+const conceptos = [
+  ['Relaciones','El efecto círculo','Por qué tus hábitos y tu ánimo se parecen a los de tu entorno.'],
+  ['Números','Tu año personal y tus relaciones','Qué etapa vives este año y qué tipo de vínculos favorece.'],
+  ['Cuerpo','La energía que te dejan las personas','Cómo notar qué convivencias te recargan y cuáles te cansan.'],
+];
+// Reemplaza los enlaces y precios cuando los cursos estén en Hotmart.
+const cursos = [
+  { n:'Entrada · 7 lecciones', t:'Audita tu círculo en 7 días', d:'Un ejercicio al día con cuaderno de trabajo.', p:'Próximamente', url:'#cursos' },
+  { n:'Entrada · Números', t:'Numerología de tus relaciones', d:'Camino de vida, compatibilidad y año personal.', p:'Próximamente', url:'#cursos' },
+  { n:'Curso principal · 4 módulos', t:'Conect4: el método de los 4 pilares', d:'Números, Cuerpo, Mente y Espíritu, aplicados a tus relaciones.', p:'Próximamente', url:'#cursos', main:true },
+];
+---
+<Base>
+<section class="sec wrap" style="display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-top:88px">
+  <div style="flex:1 1 480px;min-width:0">
+    <p class="eyebrow">Relaciones con intención</p>
+    <h1 style="margin:0;font-size:clamp(52px,7vw,88px);line-height:.98">Eres el resultado de las personas más cercanas a ti.</h1>
+    <p class="lead" style="margin:28px 0 0;max-width:540px;font-size:19px">Evalúa tus relaciones de hoy y encuentra a las personas que te ayudan a crecer, con herramientas de numerología y de bienestar para cuerpo, mente y espíritu.</p>
+    <div class="row" style="gap:12px;margin-top:36px">
+      <a class="btn" href="/herramientas/circulo-de-4">Haz el Mapa de tu Círculo de 4 →</a>
+      <a class="btn-ghost" href="#pilares">Conoce los 4 pilares</a>
+    </div>
+  </div>
+  <div style="flex:1 1 360px;display:flex;justify-content:center">
+    <svg viewBox="0 0 440 400" style="width:100%;max-width:460px" role="img" aria-label="Símbolo de Conect4: un hexágono abierto y cuatro nodos dorados conectados">
+      <polygon points="430,200 325,382 115,382 10,200 115,18 325,18" fill="none" stroke="#2A3142" stroke-width="1.5"/>
+      <polygon points="385,200 302,343 138,343 55,200 138,57 302,57" fill="none" stroke="#2A3142" stroke-width="1.5"/>
+      <polygon points="340,200 280,304 160,304 100,200 160,96 280,96" fill="none" stroke="#2A3142" stroke-width="1.5"/>
+      <polyline points="238,112 158,112 110,200 158,288 238,288" fill="none" stroke="#F0EBE1" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M252 200 L292 160 L332 200 L292 240 Z" fill="none" stroke="#D7B46A" stroke-width="5"/>
+      <circle cx="252" cy="200" r="17" fill="#D7B46A"/><circle cx="292" cy="160" r="17" fill="#D7B46A"/><circle cx="332" cy="200" r="17" fill="#D7B46A"/><circle cx="292" cy="240" r="17" fill="#D7B46A"/>
+    </svg>
+  </div>
+</section>
+
+<section class="sec light">
+  <div class="wrap row" style="gap:56px">
+    <div style="flex:1 1 380px"><p class="eyebrow">La idea</p><h2 class="h2">Tu círculo es tu verdadero capital.</h2></div>
+    <div class="lead" style="flex:1 1 480px;margin:0">
+      <p style="margin:0 0 16px">Tus hábitos, tu energía y tus decisiones se parecen a los de las personas con quienes más convives. Por eso conviene mirar ese círculo con intención.</p>
+      <p style="margin:0">Conect4 te da herramientas para evaluar tus relaciones cercanas actuales y para encontrar a las personas que te impulsan. No para juzgar a nadie, sino para decidir con claridad.</p>
+    </div>
+  </div>
+  <ol class="wrap row" style="margin-top:56px;padding:0;list-style:none;gap:16px">
+    {pasos.map(([n,t,d]) => <li style="flex:1 1 220px;border-top:1px solid #CFC7B6;padding-top:18px"><span style="color:var(--gold-ink);font-weight:600;font-size:14px">{n}</span><h3 style="margin:8px 0 6px;font-size:20px">{t}</h3><p style="margin:0;color:var(--ink2);font-size:15px;line-height:1.5">{d}</p></li>)}
+  </ol>
+</section>
+
+<section id="pilares" class="sec light" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">Los 4 pilares</p>
+    <h2 class="h2" style="margin-bottom:48px">Cuatro caminos hacia mejores relaciones.</h2>
+    <div class="row">
+      {pilares.map(p => <article class="card">
+        <svg width="44" height="40" viewBox="0 0 44 40" aria-hidden="true"><polygon points="42,20 32,38 12,38 2,20 12,2 32,2" fill="#151A26"/><Fragment set:html={p.icon} /></svg>
+        <h3>{p.t}</h3><p style="flex-grow:1">{p.d}</p>
+        <a href={p.h} style="font-weight:600;font-size:15px">{p.l} →</a>
+      </article>)}
+    </div>
+  </div>
+</section>
+
+<section id="herramientas" class="sec">
+  <div class="wrap row" style="gap:56px;align-items:center">
+    <div style="flex:1 1 440px;min-width:0">
+      <p class="eyebrow">Herramienta gratuita · 8 minutos</p>
+      <h2 class="h2">El Mapa de tu Círculo de 4.</h2>
+      <p class="lead" style="margin:24px 0 32px">Escribe a las cuatro personas más cercanas a ti y responde seis preguntas sobre cada una. Verás qué relación te impulsa, cuál te sostiene y cuál te drena.</p>
+      <a class="btn" href="/herramientas/circulo-de-4">Empezar mi mapa →</a>
+      <p class="note" style="margin-top:14px">Los nombres que escribas se quedan en tu navegador. Es una herramienta de reflexión, no un diagnóstico.</p>
+    </div>
+    <div style="flex:1 1 420px;background:var(--night2);border:1px solid var(--line);border-radius:18px;padding:32px">
+      <svg viewBox="0 0 400 300" style="width:100%" role="img" aria-label="Ejemplo de mapa: tú al centro y cuatro personas clasificadas como impulsa, sostiene, neutral o drena">
+        <line x1="200" y1="150" x2="90" y2="60" stroke="#D7B46A" stroke-width="4"/><line x1="200" y1="150" x2="310" y2="60" stroke="#D7B46A" stroke-width="2.5"/>
+        <line x1="200" y1="150" x2="90" y2="240" stroke="#6B7280" stroke-width="2" stroke-dasharray="6 6"/><line x1="200" y1="150" x2="310" y2="240" stroke="#C26A4A" stroke-width="2" stroke-dasharray="2 6"/>
+        <polygon points="236,150 218,181 182,181 164,150 182,119 218,119" fill="#F0EBE1"/><text x="200" y="156" text-anchor="middle" font-size="16" font-weight="600" fill="#151A26">Tú</text>
+        <circle cx="90" cy="60" r="26" fill="#D7B46A"/><text x="90" y="105" text-anchor="middle" font-size="13" fill="#F0EBE1">Impulsa</text>
+        <circle cx="310" cy="60" r="26" fill="#B89A58"/><text x="310" y="105" text-anchor="middle" font-size="13" fill="#F0EBE1">Sostiene</text>
+        <circle cx="90" cy="240" r="26" fill="#4B5263"/><text x="90" y="290" text-anchor="middle" font-size="13" fill="#F0EBE1">Neutral</text>
+        <circle cx="310" cy="240" r="26" fill="#C26A4A"/><text x="310" y="290" text-anchor="middle" font-size="13" fill="#F0EBE1">Drena</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap row" style="gap:48px;align-items:center">
+    <div style="flex:1 1 420px"><p class="eyebrow">Pilar Números</p><h2 class="h2" style="font-size:clamp(38px,4.5vw,52px)">¿Cómo se combinan sus caminos de vida?</h2></div>
+    <div style="flex:1 1 420px"><p class="lead" style="margin:0 0 24px">Escribe dos fechas de nacimiento y te mostramos el cálculo paso a paso, sin cajas negras.</p><a class="btn" href="/herramientas/compatibilidad">Calcular compatibilidad →</a></div>
+  </div>
+</section>
+
+<section id="conceptos" class="sec light">
+  <div class="wrap">
+    <p class="eyebrow">Conceptos</p>
+    <h2 class="h2" style="margin-bottom:40px">Ideas para mirar tu círculo.</h2>
+    <div class="row">
+      {conceptos.map(([c,t,d]) => <article style="flex:1 1 300px;border-top:2px solid var(--night);padding-top:20px"><p style="margin:0 0 8px;font-size:13px;color:var(--gold-ink);font-weight:600;text-transform:uppercase">{c}</p><h3 class="serif" style="margin:0 0 10px;font-size:30px;line-height:1.1">{t}</h3><p style="margin:0;color:var(--ink2);font-size:15px;line-height:1.55">{d}</p></article>)}
+    </div>
+  </div>
+</section>
+
+<section id="cursos" class="sec">
+  <div class="wrap">
+    <p class="eyebrow">Cursos</p>
+    <h2 class="h2" style="margin-bottom:44px">Profundiza a tu ritmo.</h2>
+    <div class="row">
+      {cursos.map(c => <article style={`flex:1 1 300px;border-radius:14px;padding:30px;display:flex;flex-direction:column;gap:12px;${c.main ? 'background:var(--cream);color:var(--night)' : 'border:1px solid var(--line)'}`}>
+        <p style={`margin:0;font-size:13px;${c.main ? 'color:var(--gold-ink);font-weight:600' : 'color:var(--muted)'}`}>{c.n}</p>
+        <h3 style="margin:0;font-size:22px">{c.t}</h3>
+        <p style={`margin:0;font-size:15px;line-height:1.55;flex-grow:1;color:${c.main ? 'var(--ink2)' : 'var(--muted)'}`}>{c.d}</p>
+        <p class="serif" style="margin:0;font-size:30px">{c.p}</p>
+        <a href={c.url} style={`border-radius:8px;padding:13px 18px;text-align:center;font-weight:600;${c.main ? 'background:var(--night);color:var(--cream)' : 'border:1px solid var(--gold)'}`}>Ver en Hotmart</a>
+      </article>)}
+    </div>
+  </div>
+</section>
+
+<section id="rocio" class="sec light">
+  <div class="row" style="max-width:1100px;margin:0 auto;gap:48px;align-items:center">
+    <picture style="flex:0 1 340px">
+      <source srcset="/rocio.webp" type="image/webp">
+      <img src="/rocio.jpg" alt="Rocío de la Mora sonriendo" width="800" height="1067" loading="lazy" style="width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:14px;display:block">
+    </picture>
+    <div style="flex:1 1 420px">
+      <p class="eyebrow">Sobre mí</p>
+      <h2 class="h2" style="margin-bottom:20px;font-size:clamp(38px,4.5vw,52px)">Hola, soy Rocío de la Mora.</h2>
+      <div class="lead" style="margin:0">
+        <p style="margin:0 0 16px">En mis 50 años de vida me he relacionado con muchísimas personas. En cada proyecto y emprendimiento me pregunté lo mismo: ¿cuáles son los factores de éxito o de fracaso que no podemos controlar?</p>
+        <p style="margin:0 0 16px">Buscando en muchas fuentes entendí algo sencillo: solo podemos controlarnos a nosotros mismos. Y como nunca actuamos solos, somos el resultado de nuestras relaciones más cercanas.</p>
+        <p style="margin:0">Por eso creé Conect4: para darte herramientas que te ayuden a mirar tu círculo con claridad y a rodearte de personas que te impulsen a crecer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</Base>

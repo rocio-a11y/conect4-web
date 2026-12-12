@@ -1,0 +1,94 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Compatibilidad numerológica · Conect4" description="Calcula el camino de vida de dos personas con numerología pitagórica y descubre cómo se combinan, con el cálculo a la vista.">
+<section class="sec" style="padding-top:72px">
+  <div class="wrap" style="max-width:880px">
+    <p class="eyebrow">Pilar Números · Herramienta gratuita</p>
+    <h1 style="margin:0;font-size:clamp(44px,6vw,72px);line-height:1">¿Cómo se combinan sus caminos de vida?</h1>
+    <p class="lead">El camino de vida es el número central de la numerología pitagórica. Se obtiene sumando todos los dígitos de la fecha de nacimiento hasta llegar a un solo dígito, salvo los números maestros 11, 22 y 33.</p>
+
+    <form id="cp" class="row" style="margin-top:32px;gap:16px;align-items:flex-end">
+      <div class="field"><label for="d1">Tu fecha de nacimiento</label><input id="d1" type="date" required min="1900-01-01"></div>
+      <div class="field"><label for="d2">La de la otra persona</label><input id="d2" type="date" required min="1900-01-01"></div>
+      <button class="btn" type="submit">Calcular</button>
+    </form>
+
+    <div id="out" hidden style="margin-top:44px">
+      <div class="row" id="cards"></div>
+      <div style="margin-top:28px;background:var(--night2);border:1px solid var(--line);border-radius:16px;padding:28px">
+        <p class="eyebrow" style="margin-bottom:10px">Cómo se combinan</p>
+        <h2 class="serif" id="combo-t" style="margin:0 0 10px;font-size:36px;font-weight:400"></h2>
+        <p class="lead" id="combo-d" style="margin:0"></p>
+      </div>
+      <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+        <a class="btn" href="/#cursos">Aprende a leer tus números →</a>
+        <span class="note">El informe completo de compatibilidad estará disponible pronto.</span>
+      </div>
+    </div>
+    <p class="note" style="margin-top:36px">La numerología es una herramienta simbólica de reflexión y autoconocimiento. No predice el futuro ni garantiza resultados en ninguna relación. Las fechas que escribes no se guardan.</p>
+  </div>
+</section>
+<script>
+  const MASTER = [11, 22, 33];
+  const KW: Record<number, [string, string]> = {
+    1: ['Iniciativa', 'Liderazgo, independencia y ganas de abrir camino.'],
+    2: ['Cooperación', 'Sensibilidad, diplomacia y talento para acompañar.'],
+    3: ['Expresión', 'Creatividad, comunicación y alegría compartida.'],
+    4: ['Estructura', 'Constancia, orden y compromiso con lo que construye.'],
+    5: ['Libertad', 'Cambio, aventura y curiosidad por experimentar.'],
+    6: ['Cuidado', 'Responsabilidad, hogar y vocación de servicio.'],
+    7: ['Introspección', 'Análisis, búsqueda interior y necesidad de espacio.'],
+    8: ['Logro', 'Ambición, organización y manejo de recursos.'],
+    9: ['Compasión', 'Generosidad, visión amplia y cierre de ciclos.'],
+    11: ['Inspiración', 'Número maestro: intuición, sensibilidad y visión.'],
+    22: ['Gran constructor', 'Número maestro: convertir visiones en obras concretas.'],
+    33: ['Guía', 'Número maestro: amor que enseña y sirve a otros.'],
+  };
+  const GROUP: Record<number, string> = { 1:'a',5:'a',7:'a', 2:'b',4:'b',8:'b',22:'b', 3:'c',6:'c',9:'c',11:'c',33:'c' };
+  const GNAME: Record<string, string> = { a: 'independiente', b: 'práctico', c: 'creativo y emocional' };
+  const base = (n: number) => (n > 9 ? [...String(n)].reduce((a, d) => a + +d, 0) : n);
+
+  function lifePath(iso: string) {
+    const digits = iso.replace(/-/g, '').split('').map(Number);
+    let n = digits.reduce((a, b) => a + b, 0);
+    const steps = [`${digits.join('+')} = ${n}`];
+    while (n > 9 && !MASTER.includes(n)) {
+      const d = String(n).split('').map(Number);
+      const m = d.reduce((a, b) => a + b, 0);
+      steps.push(`${d.join('+')} = ${m}`);
+      n = m;
+    }
+    return { n, steps };
+  }
+
+  const form = document.getElementById('cp') as HTMLFormElement;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v1 = (document.getElementById('d1') as HTMLInputElement).value;
+    const v2 = (document.getElementById('d2') as HTMLInputElement).value;
+    const a = lifePath(v1), b = lifePath(v2);
+    const card = (who: string, r: { n: number; steps: string[] }) => `<article style="flex:1 1 300px;background:var(--cream);color:var(--night);border-radius:16px;padding:26px">
+      <p style="margin:0;font-size:13px;color:var(--gold-ink);font-weight:600;text-transform:uppercase;letter-spacing:.1em">${who}</p>
+      <p class="serif" style="margin:6px 0 4px;font-size:64px;line-height:1">${r.n}</p>
+      <p style="margin:0 0 6px;font-weight:600;font-size:18px">${KW[r.n][0]}</p>
+      <p style="margin:0 0 14px;color:var(--ink2);line-height:1.5">${KW[r.n][1]}</p>
+      <p style="margin:0;font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--gold-ink)">${r.steps.join(' → ')}</p></article>`;
+    document.getElementById('cards')!.innerHTML = card('Tu camino de vida', a) + card('Su camino de vida', b);
+    const ga = GROUP[a.n], gb = GROUP[b.n];
+    let t: string, d: string;
+    if (a.n === b.n || base(a.n) === base(b.n)) {
+      t = 'Espejo'; d = `Comparten la misma energía (${KW[a.n][0].toLowerCase()}). Se entienden con facilidad; el reto es no amplificar juntos sus puntos ciegos.`;
+    } else if (ga === gb) {
+      t = 'Afinidad'; d = `Ambos pertenecen al grupo ${GNAME[ga]}. Suelen tener ritmos y prioridades parecidos, lo que facilita la convivencia.`;
+    } else {
+      t = 'Complemento'; d = `Uno aporta lo ${GNAME[ga]} y el otro lo ${GNAME[gb]}. Sus diferencias pueden ser una fuente de crecimiento si las hablan con claridad.`;
+    }
+    document.getElementById('combo-t')!.textContent = t;
+    document.getElementById('combo-d')!.textContent = d;
+    const out = document.getElementById('out')!;
+    out.hidden = false;
+    out.scrollIntoView({ behavior: 'smooth' });
+  });
+</script>
+</Base>
