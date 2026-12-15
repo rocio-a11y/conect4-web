@@ -1,0 +1,91 @@
+---
+import Base from '../../layouts/Base.astro';
+import { pilares, insignia } from '../../data/pilares';
+export function getStaticPaths() {
+  return pilares.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const otros = pilares.filter((o) => o.slug !== p.slug);
+---
+<Base title={`${p.nombre}: ${p.verbo} · Conect4`} description={`${p.pregunta} ${p.intro}`}>
+<section class="sec" style={`padding-top:80px;border-top:4px solid ${p.color}`}>
+  <div class="wrap row" style="gap:48px;align-items:flex-end">
+    <div style="flex:1 1 560px;min-width:0">
+      <p class="eyebrow" style={`color:${p.color}`}>Pilar {p.n} · {p.nombre}</p>
+      <h1 style="margin:0;font-size:clamp(64px,10vw,128px);line-height:.92">{p.verbo}.</h1>
+      <p class="serif" style={`margin:24px 0 0;font-size:clamp(26px,3vw,36px);line-height:1.15;color:${p.color}`}>{p.pregunta}</p>
+    </div>
+    <p class="lead" style="flex:1 1 360px;margin:0">{p.intro}</p>
+  </div>
+  <ul class="wrap" style="list-style:none;padding:0;margin-top:40px;display:flex;flex-wrap:wrap;gap:10px" aria-label="Temas del pilar">
+    {p.temas.map((t) => <li style={`border:1px solid ${p.color};color:${p.color};border-radius:999px;padding:8px 16px;font-size:14px`}>{t}</li>)}
+  </ul>
+</section>
+
+<section class="sec light">
+  <div class="wrap">
+    <p class="eyebrow" style={`color:${p.ink}`}>Herramientas gratuitas</p>
+    <h2 class="h2" style="margin-bottom:36px">Empieza a explorar.</h2>
+    <div class="row">
+      {p.herramientas.map((h) => <article class="card" style={`border-top:4px solid ${p.color}`}>
+        <h3>{h.t}</h3><p style="flex-grow:1">{h.d}</p>
+        {h.href ? <a href={h.href} style={`font-weight:600;color:${p.ink}`}>Usar gratis →</a> : <span style="font-size:14px;color:#6B6455">Próximamente</span>}
+      </article>)}
+      <article class="card" style="background:var(--night);color:var(--cream);border-color:var(--night)">
+        <p style="margin:0;font-size:13px;color:var(--gold);font-weight:600;letter-spacing:.1em">UNE LOS 4 PILARES</p>
+        <h3>Mapa de tu Círculo de 4</h3><p style="flex-grow:1;color:var(--muted)">Evalúa a tus cuatro personas más cercanas y mira qué te impulsa y qué te drena.</p>
+        <a href="/herramientas/circulo-de-4" style="font-weight:600;color:var(--gold)">Hacer mi mapa →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap row" style="gap:56px">
+    <div style="flex:1 1 300px"><p class="eyebrow" style={`color:${p.color}`}>Contenidos educativos</p><h2 class="h2">Aprende con calma.</h2></div>
+    <ol style="flex:2 1 520px;list-style:none;padding:0;margin:0;display:flex;flex-direction:column">
+      {p.contenidos.map((c, i) => <li style="border-top:1px solid var(--line);padding:22px 0;display:flex;gap:20px">
+        <span style={`color:${p.color};font-weight:600;font-size:14px;min-width:28px`}>{String(i + 1).padStart(2, '0')}</span>
+        <div><h3 class="serif" style="margin:0 0 6px;font-size:28px;font-weight:400;line-height:1.1">{c.t}</h3><p style="margin:0;color:var(--muted);line-height:1.55">{c.d}</p></div>
+      </li>)}
+    </ol>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap">
+    <p class="eyebrow" style={`color:${p.color}`}>Para profundizar</p>
+    <h2 class="h2" style="margin-bottom:36px">El curso de {p.nombre}.</h2>
+    <div class="row" style="align-items:stretch">
+      <article style={`flex:1 1 380px;border:1px solid ${p.color};border-radius:14px;padding:32px;display:flex;flex-direction:column;gap:12px`}>
+        <p style={`margin:0;font-size:13px;font-weight:600;letter-spacing:.1em;color:${p.color}`}>{p.curso.n}</p>
+        <h3 class="serif" style="margin:0;font-size:44px;font-weight:400;line-height:1">{p.curso.t}</h3>
+        <p style="margin:0;color:var(--muted);line-height:1.6;flex-grow:1">{p.curso.d}</p>
+        {p.curso.url ? <a class="btn" href={p.curso.url} style="align-self:flex-start">Ver en Hotmart</a> : <span style={`align-self:flex-start;border:1px solid ${p.color};color:${p.color};border-radius:8px;padding:10px 16px;font-weight:600;font-size:14px`}>Próximamente en Hotmart</span>}
+      </article>
+      <article class="light" style="flex:1 1 380px;border-radius:14px;padding:32px;display:flex;flex-direction:column;gap:12px">
+        <p class="eyebrow" style="margin:0">{insignia.n} · Integra los 4 pilares</p>
+        <h3 class="serif" style="margin:0;font-size:44px;font-weight:400;line-height:1">{insignia.t}</h3>
+        <p style="margin:0;font-weight:600;font-size:18px">{insignia.sub}</p>
+        <p style="margin:0;color:var(--ink2);line-height:1.6;flex-grow:1">{insignia.d}</p>
+        {insignia.url ? <a class="btn" href={insignia.url} style="align-self:flex-start;background:var(--night);color:var(--cream)!important">Ver en Hotmart</a> : <span style="align-self:flex-start;background:var(--night);color:var(--cream);border-radius:8px;padding:10px 16px;font-weight:600;font-size:14px">Próximamente en Hotmart</span>}
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec light">
+  <div class="wrap">
+    <p class="eyebrow">Un mismo objetivo</p>
+    <h2 class="h2" style="margin-bottom:12px">Conecta contigo. Transforma tu entorno.</h2>
+    <p class="lead" style="margin:0 0 36px;max-width:640px">Cada pilar es un camino distinto hacia el mismo lugar: relaciones que te ayudan a crecer.</p>
+    <div class="row">
+      {otros.map((o) => <a href={`/pilares/${o.slug}`} class="card" style={`border-top:4px solid ${o.color};color:var(--night)`}>
+        <span style={`font-size:13px;font-weight:600;color:${o.ink}`}>{o.n} · {o.nombre.toUpperCase()}</span>
+        <h3 class="serif" style="font-size:36px;font-weight:400">{o.verbo}</h3>
+        <p>{o.pregunta}</p>
+      </a>)}
+    </div>
+  </div>
+</section>
+</Base>

@@ -1,33 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
+import { pilares, insignia } from '../data/pilares';
 const pasos = [
   ['01','Mira','Quiénes son tus 4 personas más cercanas hoy.'],
   ['02','Evalúa','Qué relación te impulsa, te sostiene o te drena.'],
   ['03','Ordena','Dónde poner tu tiempo, tus límites y tu energía.'],
   ['04','Conecta','Con las personas que te ayudan a crecer.'],
 ];
-const pilares = [
-  { t:'Números', d:'Numerología pitagórica para entender tu camino de vida y cómo se combina con el de otras personas.', l:'Calcula tu compatibilidad', h:'/herramientas/compatibilidad', icon:'<text x="22" y="26" text-anchor="middle" font-size="16" font-weight="600" fill="#D7B46A" font-family="Inter Tight,sans-serif">4</text>' },
-  { t:'Cuerpo', d:'Descanso, movimiento y la energía que te dejan las personas con quienes convives.', l:'Chequeo de energía (próximamente)', h:'/#herramientas', icon:'<circle cx="22" cy="20" r="7" fill="none" stroke="#D7B46A" stroke-width="2.5"/>' },
-  { t:'Mente', d:'Los patrones que repites en tus relaciones, tus límites y la forma en que te comunicas.', l:'Diálogo interno (próximamente)', h:'/#herramientas', icon:'<path d="M14 20 Q22 10 30 20 Q22 30 14 20Z" fill="none" stroke="#D7B46A" stroke-width="2.5"/>' },
-  { t:'Espíritu', d:'Valores, propósito y las personas que comparten el rumbo que quieres tomar.', l:'Brújula de propósito (próximamente)', h:'/#herramientas', icon:'<path d="M22 10 L30 26 L14 26 Z" fill="#D7B46A"/>' },
-];
 const conceptos = [
   ['Relaciones','El efecto círculo','Por qué tus hábitos y tu ánimo se parecen a los de tu entorno.'],
-  ['Números','Tu año personal y tus relaciones','Qué etapa vives este año y qué tipo de vínculos favorece.'],
+  ['Numerología','Tu año personal y tus relaciones','Qué etapa vives este año y qué tipo de vínculos favorece.'],
   ['Cuerpo','La energía que te dejan las personas','Cómo notar qué convivencias te recargan y cuáles te cansan.'],
-];
-// Reemplaza los enlaces y precios cuando los cursos estén en Hotmart.
-const cursos = [
-  { n:'Entrada · 7 lecciones', t:'Audita tu círculo en 7 días', d:'Un ejercicio al día con cuaderno de trabajo.', p:'Próximamente', url:'#cursos' },
-  { n:'Entrada · Números', t:'Numerología de tus relaciones', d:'Camino de vida, compatibilidad y año personal.', p:'Próximamente', url:'#cursos' },
-  { n:'Curso principal · 4 módulos', t:'Conect4: el método de los 4 pilares', d:'Números, Cuerpo, Mente y Espíritu, aplicados a tus relaciones.', p:'Próximamente', url:'#cursos', main:true },
 ];
 ---
 <Base>
 <section class="sec wrap" style="display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-top:88px">
   <div style="flex:1 1 480px;min-width:0">
-    <p class="eyebrow">Relaciones con intención</p>
+    <p class="eyebrow">Conecta contigo. Transforma tu entorno.</p>
     <h1 style="margin:0;font-size:clamp(52px,7vw,88px);line-height:.98">Eres el resultado de las personas más cercanas a ti.</h1>
     <p class="lead" style="margin:28px 0 0;max-width:540px;font-size:19px">Evalúa tus relaciones de hoy y encuentra a las personas que te ayudan a crecer, con herramientas de numerología y de bienestar para cuerpo, mente y espíritu.</p>
     <div class="row" style="gap:12px;margin-top:36px">
@@ -63,13 +52,15 @@ const cursos = [
 <section id="pilares" class="sec light" style="padding-top:0">
   <div class="wrap">
     <p class="eyebrow">Los 4 pilares</p>
-    <h2 class="h2" style="margin-bottom:48px">Cuatro caminos hacia mejores relaciones.</h2>
+    <h2 class="h2" style="margin-bottom:16px">Cuatro caminos, un mismo objetivo.</h2>
+    <p class="lead" style="margin:0 0 48px;max-width:680px">Cada pilar tiene su propia personalidad, herramientas gratuitas, contenidos y cursos. Todos te llevan al mismo lugar: conectar contigo y transformar tu entorno.</p>
     <div class="row">
-      {pilares.map(p => <article class="card">
-        <svg width="44" height="40" viewBox="0 0 44 40" aria-hidden="true"><polygon points="42,20 32,38 12,38 2,20 12,2 32,2" fill="#151A26"/><Fragment set:html={p.icon} /></svg>
-        <h3>{p.t}</h3><p style="flex-grow:1">{p.d}</p>
-        <a href={p.h} style="font-weight:600;font-size:15px">{p.l} →</a>
-      </article>)}
+      {pilares.map(p => <a href={`/pilares/${p.slug}`} class="card" style={`border-top:4px solid ${p.color};color:var(--night)`}>
+        <span style={`font-size:13px;font-weight:600;letter-spacing:.08em;color:${p.ink}`}>{p.n} · {p.nombre.toUpperCase()}</span>
+        <h3 class="serif" style="font-size:44px;font-weight:400;line-height:1">{p.verbo}</h3>
+        <p style="flex-grow:1">{p.pregunta}</p>
+        <span style={`font-weight:600;font-size:15px;color:${p.ink}`}>Explorar {p.nombre} →</span>
+      </a>)}
     </div>
   </div>
 </section>
@@ -99,7 +90,7 @@ const cursos = [
 
 <section class="sec alt">
   <div class="wrap row" style="gap:48px;align-items:center">
-    <div style="flex:1 1 420px"><p class="eyebrow">Pilar Números</p><h2 class="h2" style="font-size:clamp(38px,4.5vw,52px)">¿Cómo se combinan sus caminos de vida?</h2></div>
+    <div style="flex:1 1 420px"><p class="eyebrow">Pilar Numerología · Conócete</p><h2 class="h2" style="font-size:clamp(38px,4.5vw,52px)">¿Cómo se combinan sus caminos de vida?</h2></div>
     <div style="flex:1 1 420px"><p class="lead" style="margin:0 0 24px">Escribe dos fechas de nacimiento y te mostramos el cálculo paso a paso, sin cajas negras.</p><a class="btn" href="/herramientas/compatibilidad">Calcular compatibilidad →</a></div>
   </div>
 </section>
@@ -118,14 +109,25 @@ const cursos = [
   <div class="wrap">
     <p class="eyebrow">Cursos</p>
     <h2 class="h2" style="margin-bottom:44px">Profundiza a tu ritmo.</h2>
+    <article class="light" style="border-radius:18px;padding:clamp(28px,4vw,48px);display:flex;flex-wrap:wrap;gap:32px;align-items:center;margin-bottom:20px">
+      <div style="flex:2 1 460px">
+        <p class="eyebrow" style="margin-bottom:10px">{insignia.n} · 4 a 8 semanas</p>
+        <h3 class="serif" style="margin:0;font-size:clamp(44px,5vw,64px);font-weight:400;line-height:1">{insignia.t}</h3>
+        <p style="margin:10px 0 14px;font-weight:600;font-size:20px">{insignia.sub}</p>
+        <p style="margin:0;color:var(--ink2);font-size:17px;line-height:1.6">{insignia.d}</p>
+      </div>
+      <div style="flex:1 1 240px;display:flex;flex-direction:column;gap:10px">
+        {pilares.map(p => <span style={`border-left:4px solid ${p.color};padding:6px 12px;font-size:15px`}><strong>{p.verbo}</strong> · {p.nombre}</span>)}
+        {insignia.url ? <a class="btn" href={insignia.url} style="margin-top:8px;text-align:center;background:var(--night);color:var(--cream)!important">Ver en Hotmart</a> : <span style="margin-top:8px;text-align:center;background:var(--night);color:var(--cream);border-radius:8px;padding:13px 18px;font-weight:600">Próximamente en Hotmart</span>}
+      </div>
+    </article>
     <div class="row">
-      {cursos.map(c => <article style={`flex:1 1 300px;border-radius:14px;padding:30px;display:flex;flex-direction:column;gap:12px;${c.main ? 'background:var(--cream);color:var(--night)' : 'border:1px solid var(--line)'}`}>
-        <p style={`margin:0;font-size:13px;${c.main ? 'color:var(--gold-ink);font-weight:600' : 'color:var(--muted)'}`}>{c.n}</p>
-        <h3 style="margin:0;font-size:22px">{c.t}</h3>
-        <p style={`margin:0;font-size:15px;line-height:1.55;flex-grow:1;color:${c.main ? 'var(--ink2)' : 'var(--muted)'}`}>{c.d}</p>
-        <p class="serif" style="margin:0;font-size:30px">{c.p}</p>
-        <a href={c.url} style={`border-radius:8px;padding:13px 18px;text-align:center;font-weight:600;${c.main ? 'background:var(--night);color:var(--cream)' : 'border:1px solid var(--gold)'}`}>Ver en Hotmart</a>
-      </article>)}
+      {pilares.map(p => <a href={`/pilares/${p.slug}`} style={`flex:1 1 250px;border:1px solid var(--line);border-top:4px solid ${p.color};border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:10px;color:var(--cream)`}>
+        <span style={`font-size:12px;font-weight:600;letter-spacing:.1em;color:${p.color}`}>{p.curso.n}</span>
+        <h3 class="serif" style="margin:0;font-size:32px;font-weight:400;line-height:1.05">{p.curso.t}</h3>
+        <p style="margin:0;color:var(--muted);font-size:15px;line-height:1.55;flex-grow:1">{p.curso.d}</p>
+        <span style={`font-size:14px;font-weight:600;color:${p.color}`}>Ver el pilar →</span>
+      </a>)}
     </div>
   </div>
 </section>
