@@ -7,6 +7,13 @@ Sitio en Astro. Parte de La Colmena de Alveus Capital.
     npm run dev      # http://localhost:4321
     npm run build    # genera dist/
 
+## Diseño (rediseño luminoso, dic 2026)
+- Todos los colores, tipografías, radios y sombras están en variables CSS al inicio de `src/styles/global.css`.
+- Colores de cada pilar: variables `--num`, `--mente`, `--cuerpo`, `--espiritu` (pastel) y `--*-ink` (texto). Las clases `.p-<pilar>` los aplican. Si cambias un color, cámbialo también en `src/data/pilares.ts`.
+- Componentes visuales: `src/components/HeroArt.astro` (ilustración de portada, SVG animado), `CircleMap.astro` (ejemplo del Círculo de 4) e `Icon.astro` (iconos de línea).
+- Las animaciones respetan `prefers-reduced-motion`.
+- Respaldo de la versión anterior: commit `5a56fbe` de `main` (también en la carpeta del proyecto: `conect4/respaldos/`).
+
 ## Páginas
 - `/` inicio
 - `/herramientas/circulo-de-4` Mapa de tu Círculo de 4 (todo corre en el navegador)

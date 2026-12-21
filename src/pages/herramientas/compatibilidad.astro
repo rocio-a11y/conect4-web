@@ -2,13 +2,14 @@
 import Base from '../../layouts/Base.astro';
 ---
 <Base title="Compatibilidad numerológica · Conect4" description="Calcula el camino de vida de dos personas con numerología pitagórica y descubre cómo se combinan, con el cálculo a la vista.">
-<section class="sec" style="padding-top:72px">
+<section class="sec p-numerologia" style="padding-top:56px;background:radial-gradient(800px 420px at 95% 0,var(--num),transparent 70%),#fff">
   <div class="wrap" style="max-width:880px">
-    <p class="eyebrow">Pilar Numerología · Herramienta gratuita</p>
+    <nav aria-label="Ruta" style="font-size:14px;color:var(--muted);margin-bottom:40px"><a href="/" style="color:var(--muted)">Inicio</a> <span aria-hidden="true">/</span> <a href="/pilares/numerologia" style="color:var(--muted)">Numerología</a> <span aria-hidden="true">/</span> <span aria-current="page">Compatibilidad</span></nav>
+    <p class="eyebrow ink-p">Pilar Numerología · Herramienta gratuita</p>
     <h1 style="margin:0;font-size:clamp(44px,6vw,72px);line-height:1">¿Cómo se combinan sus caminos de vida?</h1>
-    <p class="lead">El camino de vida es el número central de la numerología pitagórica. Se obtiene sumando todos los dígitos de la fecha de nacimiento hasta llegar a un solo dígito, salvo los números maestros 11, 22 y 33.</p>
+    <p class="lead" style="margin-top:24px">El camino de vida es el número central de la numerología pitagórica. Se obtiene sumando todos los dígitos de la fecha de nacimiento hasta llegar a un solo dígito, salvo los números maestros 11, 22 y 33.</p>
 
-    <form id="cp" class="row" style="margin-top:32px;gap:16px;align-items:flex-end">
+    <form id="cp" class="row panel" style="margin-top:32px;gap:16px;align-items:flex-end;padding:28px">
       <div class="field"><label for="d1">Tu fecha de nacimiento</label><input id="d1" type="date" required min="1900-01-01"></div>
       <div class="field"><label for="d2">La de la otra persona</label><input id="d2" type="date" required min="1900-01-01"></div>
       <button class="btn" type="submit">Calcular</button>
@@ -16,9 +17,9 @@ import Base from '../../layouts/Base.astro';
 
     <div id="out" hidden style="margin-top:44px">
       <div class="row" id="cards"></div>
-      <div style="margin-top:28px;background:var(--night2);border:1px solid var(--line);border-radius:16px;padding:28px">
+      <div class="panel" style="margin-top:20px;padding:32px;background:radial-gradient(500px 240px at 100% 0,var(--mente),transparent 70%),#fff">
         <p class="eyebrow" style="margin-bottom:10px">Cómo se combinan</p>
-        <h2 class="serif" id="combo-t" style="margin:0 0 10px;font-size:36px;font-weight:400"></h2>
+        <h2 class="serif" id="combo-t" style="margin:0 0 10px;font-size:40px"></h2>
         <p class="lead" id="combo-d" style="margin:0"></p>
       </div>
       <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center">
@@ -68,12 +69,12 @@ import Base from '../../layouts/Base.astro';
     const v1 = (document.getElementById('d1') as HTMLInputElement).value;
     const v2 = (document.getElementById('d2') as HTMLInputElement).value;
     const a = lifePath(v1), b = lifePath(v2);
-    const card = (who: string, r: { n: number; steps: string[] }) => `<article style="flex:1 1 300px;background:var(--cream);color:var(--night);border-radius:16px;padding:26px">
-      <p style="margin:0;font-size:13px;color:var(--gold-ink);font-weight:600;text-transform:uppercase;letter-spacing:.1em">${who}</p>
-      <p class="serif" style="margin:6px 0 4px;font-size:64px;line-height:1">${r.n}</p>
+    const card = (who: string, r: { n: number; steps: string[] }) => `<article style="flex:1 1 300px;background:linear-gradient(160deg,var(--num),#fff 80%);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:var(--shadow-sm)">
+      <p style="margin:0;font-size:13px;color:var(--num-ink);font-weight:600;text-transform:uppercase;letter-spacing:.1em">${who}</p>
+      <p class="serif" style="margin:6px 0 4px;font-size:72px;line-height:1;color:var(--ink)">${r.n}</p>
       <p style="margin:0 0 6px;font-weight:600;font-size:18px">${KW[r.n][0]}</p>
-      <p style="margin:0 0 14px;color:var(--ink2);line-height:1.5">${KW[r.n][1]}</p>
-      <p style="margin:0;font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--gold-ink)">${r.steps.join(' → ')}</p></article>`;
+      <p style="margin:0 0 14px;color:var(--muted);line-height:1.5">${KW[r.n][1]}</p>
+      <p style="margin:0;font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--num-ink);background:rgba(255,255,255,.7);border-radius:8px;padding:8px 10px;overflow-wrap:anywhere">${r.steps.join(' → ')}</p></article>`;
     document.getElementById('cards')!.innerHTML = card('Tu camino de vida', a) + card('Su camino de vida', b);
     const ga = GROUP[a.n], gb = GROUP[b.n];
     let t: string, d: string;

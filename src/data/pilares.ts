@@ -6,12 +6,14 @@ export type Pilar = {
   temas: string[]; herramientas: Item[]; contenidos: Item[]; curso: Curso;
 };
 
-// Cada pilar tiene su propia personalidad (color, verbo y pregunta),
+// Cada pilar tiene su propia personalidad (color, verbo y pregunta).
+// color = tono pastel de fondo; ink = tinta de contraste para textos (deben coincidir
+// con --num/--mente/--cuerpo/--espiritu en src/styles/global.css).
 // pero todos llevan al mismo objetivo: conectar contigo y transformar tu entorno.
 export const pilares: Pilar[] = [
   {
     slug: 'numerologia', n: '01', nombre: 'Numerología', verbo: 'Conócete',
-    color: '#D7B46A', ink: '#7A5C1E',
+    color: '#F9E6D7', ink: '#8A4B22',
     pregunta: '¿Quién soy y qué aspectos de mí quiero explorar?',
     intro: 'La numerología es la puerta de entrada: una exploración simbólica de tu identidad que invita al autoconocimiento y la introspección.',
     temas: ['Camino de vida', 'Número de expresión', 'Año personal', 'Números maestros', 'Compatibilidad'],
@@ -28,7 +30,7 @@ export const pilares: Pilar[] = [
   },
   {
     slug: 'mente', n: '02', nombre: 'Mente', verbo: 'Compréndete',
-    color: '#9DB4E0', ink: '#34508A',
+    color: '#DCEEF1', ink: '#1F5F6B',
     pregunta: '¿Cómo influyen mis pensamientos en mis relaciones?',
     intro: 'Lo que piensas y sientes moldea cómo te relacionas. Aquí trabajas tu mundo interior para relacionarte con más claridad.',
     temas: ['Inteligencia emocional', 'Creencias limitantes', 'Autoestima', 'Comunicación', 'Hábitos', 'Límites personales', 'Gestión de emociones'],
@@ -45,7 +47,7 @@ export const pilares: Pilar[] = [
   },
   {
     slug: 'cuerpo', n: '03', nombre: 'Cuerpo', verbo: 'Cuídate',
-    color: '#9CC8A8', ink: '#2F6B42',
+    color: '#DDECE3', ink: '#2F6347',
     pregunta: '¿Cómo puedo cuidar el vehículo que me permite vivir y conectar?',
     intro: 'Tu cuerpo es el vehículo con el que vives y te conectas. Con energía y descanso, te relacionas desde un lugar más sano.',
     temas: ['Movimiento', 'Descanso', 'Alimentación consciente', 'Energía cotidiana', 'Autocuidado', 'Hábitos saludables'],
@@ -62,7 +64,7 @@ export const pilares: Pilar[] = [
   },
   {
     slug: 'espiritu', n: '04', nombre: 'Espíritu', verbo: 'Trasciende',
-    color: '#C3B2E6', ink: '#5A4791',
+    color: '#F1E6FA', ink: '#674A8C',
     pregunta: '¿Para qué quiero crecer y qué quiero aportar al mundo?',
     intro: 'Crecer cobra sentido cuando sabes para qué. Aquí exploras tu propósito, tus valores y lo que quieres aportar a los demás.',
     temas: ['Propósito de vida', 'Valores', 'Gratitud', 'Meditación', 'Conciencia', 'Sentido de pertenencia', 'Contribución a los demás'],
