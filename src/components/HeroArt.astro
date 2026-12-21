@@ -1,0 +1,92 @@
+---
+// Ilustración de portada: «La transformación comienza en ti».
+// Una figura serena al centro, cuatro círculos translúcidos (los 4 pilares)
+// y líneas orgánicas de conexión. SVG puro, sin imágenes externas.
+---
+<figure class="hero-art" aria-labelledby="hero-art-cap">
+  <svg viewBox="0 0 560 560" role="img" aria-labelledby="hero-art-cap">
+    <defs>
+      <radialGradient id="ha-glow" cx="50%" cy="46%" r="50%">
+        <stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F4F8F9"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="ha-body" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3B6B76"/><stop offset=".6" stop-color="#2B5560"/><stop offset="1" stop-color="#243F4A"/>
+      </linearGradient>
+      <linearGradient id="ha-fade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset=".72" stop-color="#fff"/><stop offset="1" stop-color="#000"/>
+      </linearGradient>
+      <mask id="ha-mask"><rect width="560" height="560" fill="url(#ha-fade)"/></mask>
+      <linearGradient id="ha-num" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FCEFE4"/><stop offset="1" stop-color="#F6D9C2"/></linearGradient>
+      <linearGradient id="ha-mente" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF6F8"/><stop offset="1" stop-color="#C9E4E9"/></linearGradient>
+      <linearGradient id="ha-cuerpo" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#CBE2D4"/><stop offset="1" stop-color="#E8F3EC"/></linearGradient>
+      <linearGradient id="ha-esp" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#E6D3F5"/><stop offset="1" stop-color="#F6EEFC"/></linearGradient>
+    </defs>
+
+    <circle cx="280" cy="270" r="250" fill="url(#ha-glow)"/>
+
+    <!-- Cuatro pilares: círculos translúcidos -->
+    <g class="ha-orbs" style="mix-blend-mode:multiply">
+      <circle class="ha-orb o1" cx="178" cy="186" r="112" fill="url(#ha-num)" opacity=".92"/>
+      <circle class="ha-orb o2" cx="390" cy="192" r="100" fill="url(#ha-mente)" opacity=".95"/>
+      <circle class="ha-orb o3" cx="404" cy="388" r="108" fill="url(#ha-cuerpo)" opacity=".9"/>
+      <circle class="ha-orb o4" cx="160" cy="396" r="96" fill="url(#ha-esp)" opacity=".95"/>
+    </g>
+
+    <!-- Órbita y líneas orgánicas de conexión -->
+    <g fill="none" stroke="#315C66" stroke-linecap="round">
+      <ellipse cx="280" cy="292" rx="214" ry="186" stroke-opacity=".12" stroke-width="1"/>
+      <path class="ha-line" d="M60 300 C 130 180, 220 120, 300 150 S 470 250, 510 140" stroke-opacity=".35" stroke-width="1.4"/>
+      <path class="ha-line l2" d="M70 470 C 170 420, 220 330, 300 330 S 440 410, 520 360" stroke-opacity=".28" stroke-width="1.2"/>
+      <path class="ha-line l3" d="M150 70 C 210 150, 250 200, 282 214 S 380 250, 470 470" stroke-opacity=".22" stroke-width="1"/>
+    </g>
+
+    <!-- Figura humana serena -->
+    <g mask="url(#ha-mask)">
+      <path d="M138 560 C 138 468, 176 414, 236 396 C 256 390, 266 378, 267 360 L 267 322 L 293 322 L 293 360 C 294 378, 304 390, 324 396 C 384 414, 422 468, 422 560 Z" fill="url(#ha-body)"/>
+      <path d="M267 338 C 276 346, 284 346, 293 338" fill="none" stroke="#1E3A44" stroke-opacity=".25" stroke-width="6" stroke-linecap="round"/>
+      <path d="M200 430 C 230 452, 330 452, 360 430" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <ellipse cx="280" cy="276" rx="43" ry="51" fill="#33616C"/>
+    <path d="M250 250 C 258 226, 296 220, 312 246" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="280" cy="276" r="66" fill="none" stroke="#315C66" stroke-opacity=".18" stroke-dasharray="2 6"/>
+
+    <!-- Nodos de conexión -->
+    <g fill="#315C66">
+      <circle class="ha-node" cx="178" cy="186" r="5"/>
+      <circle class="ha-node n2" cx="390" cy="192" r="5"/>
+      <circle class="ha-node n3" cx="404" cy="388" r="5"/>
+      <circle class="ha-node n4" cx="160" cy="396" r="5"/>
+    </g>
+    <g fill="#fff" stroke="#315C66" stroke-width="1.5">
+      <circle cx="300" cy="150" r="4"/><circle cx="300" cy="330" r="3.5"/><circle cx="470" cy="210" r="3"/><circle cx="110" cy="250" r="3"/>
+    </g>
+
+    <!-- Etiquetas de los pilares -->
+    <g font-family="Inter Tight, system-ui, sans-serif" font-size="15" font-weight="600" letter-spacing=".03em">
+      <text x="120" y="150" fill="#8A4B22">Conócete</text>
+      <text x="380" y="150" fill="#1F5F6B">Compréndete</text>
+      <text x="405" y="444" fill="#2F6347">Cuídate</text>
+      <text x="66" y="462" fill="#674A8C">Trasciende</text>
+    </g>
+  </svg>
+  <figcaption id="hero-art-cap" class="sr">La transformación comienza en ti: una persona serena al centro, rodeada por cuatro círculos de color que representan los pilares Numerología, Mente, Cuerpo y Espíritu, unidos por líneas de conexión.</figcaption>
+</figure>
+
+<style>
+  .hero-art{margin:0;position:relative;width:100%;max-width:560px}
+  .hero-art svg{display:block;width:100%;height:auto;overflow:visible}
+  @media (prefers-reduced-motion:no-preference){
+    .ha-orb{transform-box:fill-box;transform-origin:center;animation:ha-float 14s ease-in-out infinite}
+    .o2{animation-delay:-3.5s;animation-duration:16s}
+    .o3{animation-delay:-7s;animation-duration:15s}
+    .o4{animation-delay:-10s;animation-duration:17s}
+    .ha-line{stroke-dasharray:6 10;animation:ha-flow 18s linear infinite}
+    .l2{animation-duration:24s;animation-direction:reverse}
+    .l3{animation-duration:30s}
+    .ha-node{transform-box:fill-box;transform-origin:center;animation:ha-pulse 4s ease-in-out infinite}
+    .n2{animation-delay:-1s}.n3{animation-delay:-2s}.n4{animation-delay:-3s}
+  }
+  @keyframes ha-float{0%,100%{transform:translate(0,0)}33%{transform:translate(4px,-8px)}66%{transform:translate(-5px,5px)}}
+  @keyframes ha-flow{to{stroke-dashoffset:-320}}
+  @keyframes ha-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.55}}
+</style>

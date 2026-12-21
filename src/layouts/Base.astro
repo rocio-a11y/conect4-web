@@ -1,42 +1,84 @@
 ---
 import Logo from '../components/Logo.astro';
 import '../styles/global.css';
-const { title = 'Conect4 · Conecta contigo. Transforma tu entorno.', description = 'Herramientas de numerología y bienestar para evaluar tus relaciones cercanas y conectar con quienes te ayudan a crecer.' } = Astro.props;
+const { title = 'Conect4 · Conecta contigo. Transforma tu entorno.', description = 'Herramientas de autoconocimiento, numerología y bienestar para cambiar tu mirada, comprender la influencia de tu entorno y construir relaciones que te impulsen a crecer.' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const links = [
+  ['/#pilares', 'Los 4 pilares'],
+  ['/#herramientas', 'Herramientas'],
+  ['/#conceptos', 'Conceptos'],
+  ['/#cursos', 'Cursos'],
+  ['/#rocio', 'Sobre mí'],
+];
 ---
 <!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta property="og:title" content={title}><meta property="og:description" content={description}>
+<meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:site_name" content="Conect4">
+<meta property="og:title" content={title}><meta property="og:description" content={description}><meta property="og:url" content={canonical}>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap">
+<script is:inline>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<header style="padding:20px 5%;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(240,235,225,.08)">
-  <a href="/" style="display:flex;align-items:center;gap:10px;color:var(--cream)" aria-label="Conect4, inicio"><Logo /><span style="display:flex;flex-direction:column;line-height:1.1"><span style="font-size:22px;font-weight:600">Conect4</span><span class="tagline" style="font-size:12px;color:var(--muted);letter-spacing:.02em">Conecta contigo. Transforma tu entorno.</span></span></a>
-  <nav aria-label="Principal" style="display:flex;flex-wrap:wrap;gap:24px;font-size:15px">
-    <a href="/#pilares" style="color:#C9CCD3">Los 4 pilares</a>
-    <a href="/#herramientas" style="color:#C9CCD3">Herramientas</a>
-    <a href="/#conceptos" style="color:#C9CCD3">Conceptos</a>
-    <a href="/#cursos" style="color:#C9CCD3">Cursos</a>
-    <a href="/#rocio" style="color:#C9CCD3">Sobre mí</a>
-  </nav>
-  <a class="btn" href="/herramientas/circulo-de-4" style="padding:12px 20px;font-size:15px">Haz tu mapa</a>
-</header>
-<main><slot /></main>
-<footer style="padding:64px 5% 40px;border-top:1px solid var(--line)">
-  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between">
-    <div style="flex:1 1 280px"><p style="margin:0;font-size:22px;font-weight:600">Conect4</p><p class="serif" style="margin:8px 0 0;color:var(--gold);font-size:24px">Conecta contigo. Transforma tu entorno.</p><p style="margin:8px 0 0;color:var(--muted);font-size:15px">Eres el resultado de las personas más cercanas a ti.</p></div>
-    <nav aria-label="Pie" style="flex:0 1 200px;display:flex;flex-direction:column;gap:10px;font-size:15px">
-      <a href="/pilares/numerologia" style="color:#C9CCD3">Numerología</a><a href="/pilares/mente" style="color:#C9CCD3">Mente</a><a href="/pilares/cuerpo" style="color:#C9CCD3">Cuerpo</a><a href="/pilares/espiritu" style="color:#C9CCD3">Espíritu</a><a href="/herramientas/circulo-de-4" style="color:#C9CCD3">Círculo de 4</a><a href="/herramientas/compatibilidad" style="color:#C9CCD3">Compatibilidad</a><a href="/#cursos" style="color:#C9CCD3">Cursos</a><a href="/privacidad" style="color:#C9CCD3">Aviso de privacidad</a>
+<a href="#contenido" class="sr skip">Saltar al contenido</a>
+<header class="site-header" id="top">
+  <div class="in">
+    <a href="/" class="brand" aria-label="Conect4, inicio"><Logo light={false} /><span style="display:flex;flex-direction:column;line-height:1.15"><span class="brand-name">Conect4</span><span class="brand-tag">Conecta contigo. Transforma tu entorno.</span></span></a>
+    <nav aria-label="Principal" class="nav">
+      {links.map(([href, t]) => <a href={href}>{t}</a>)}
     </nav>
-    <a href="https://www.alveus.capital/" style="flex:0 1 340px;background:var(--cream);color:var(--night);border-radius:14px;padding:18px 22px;display:flex;align-items:center;gap:10px;font-size:14px">
-      <span>Parte de La Colmena de</span><strong style="font-size:16px">Alveus Capital</strong>
+    <div style="display:flex;gap:10px;align-items:center">
+      <a class="btn btn-sm header-cta" href="/herramientas/circulo-de-4">Haz tu mapa</a>
+      <details class="menu">
+        <summary aria-label="Abrir menú"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary>
+        <nav aria-label="Menú móvil">
+          {links.map(([href, t]) => <a href={href}>{t}</a>)}
+          <a href="/herramientas/circulo-de-4" style="font-weight:600;color:var(--primary)">Haz tu mapa →</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+<main id="contenido"><slot /></main>
+<footer class="site-footer">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:48px;justify-content:space-between">
+    <div style="flex:1 1 300px">
+      <a href="/" class="brand" aria-label="Conect4, inicio"><Logo light={false} size={36} /><span class="brand-name">Conect4</span></a>
+      <p class="serif" style="margin:20px 0 0;font-size:30px;line-height:1.1">Conecta contigo.<br>Transforma tu entorno.</p>
+      <p style="margin:12px 0 0;color:var(--muted);font-size:15px">Eres el resultado de las personas más cercanas a ti.</p>
+    </div>
+    <nav aria-label="Pie" style="flex:0 1 380px;display:grid;grid-template-columns:1fr 1fr;gap:10px 32px;font-size:15px;align-content:start">
+      <p class="eyebrow" style="grid-column:1;margin:0 0 4px">Pilares</p><p class="eyebrow" style="grid-column:2;grid-row:1;margin:0 0 4px">Explora</p>
+      <a href="/pilares/numerologia" style="grid-column:1">Numerología</a><a href="/herramientas/circulo-de-4" style="grid-column:2;grid-row:2">Círculo de 4</a>
+      <a href="/pilares/mente" style="grid-column:1">Mente</a><a href="/herramientas/compatibilidad" style="grid-column:2;grid-row:3">Compatibilidad</a>
+      <a href="/pilares/cuerpo" style="grid-column:1">Cuerpo</a><a href="/#cursos" style="grid-column:2;grid-row:4">Cursos</a>
+      <a href="/pilares/espiritu" style="grid-column:1">Espíritu</a><a href="/privacidad" style="grid-column:2;grid-row:5">Aviso de privacidad</a>
+    </nav>
+    <a href="https://www.alveus.capital/" class="colmena" style="flex:0 1 320px;align-self:flex-start">
+      <svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><path d="M15 1.5 28 9v16l-13 7.5L2 25V9z" fill="none" stroke="var(--gold)" stroke-width="2"/><path d="M15 9.5 21.5 13v8L15 24.5 8.5 21v-8z" fill="var(--gold)" opacity=".35"/></svg>
+      <span>Parte de La Colmena de<br><strong style="font-size:16px">Alveus Capital</strong></span>
     </a>
   </div>
-  <p class="wrap note" style="margin-top:40px">La numerología y los contenidos de bienestar de Conect4 son herramientas de reflexión y autoconocimiento. No sustituyen la atención de un profesional de la salud ni prometen resultados. © {new Date().getFullYear()} Conect4.</p>
+  <p class="wrap note" style="margin-top:56px;padding-top:24px;border-top:1px solid var(--line)">La numerología y los contenidos de bienestar de Conect4 son herramientas de reflexión y autoconocimiento. No sustituyen la atención de un profesional de la salud ni prometen resultados. © {new Date().getFullYear()} Conect4.</p>
 </footer>
+<script>
+  const h = document.querySelector('.site-header');
+  const onScroll = () => h?.classList.toggle('scrolled', window.scrollY > 8);
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  // Cierra el menú móvil al elegir una opción
+  document.querySelectorAll('.menu nav a').forEach(a => a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')));
+  // Aparición suave de secciones
+  const els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(el => io.observe(el));
+  } else els.forEach(el => el.classList.add('in'));
+</script>
 </body>
 </html>

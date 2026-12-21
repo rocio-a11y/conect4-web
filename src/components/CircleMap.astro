@@ -1,0 +1,37 @@
+---
+// Ilustración de ejemplo del Mapa de tu Círculo de 4: tú al centro y cuatro conexiones.
+---
+<svg class="cmap" viewBox="0 0 440 360" role="img" aria-label="Ejemplo de mapa: tú al centro y cuatro personas clasificadas como impulsa, sostiene, neutral o drena">
+  <defs>
+    <radialGradient id="cm-bg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#EEF6F7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle cx="220" cy="180" r="170" fill="url(#cm-bg)"/>
+  <circle cx="220" cy="180" r="128" fill="none" stroke="#CBD5DB" stroke-dasharray="2 6"/>
+  <g fill="none" stroke-linecap="round">
+    <path class="cm-l" d="M220 180 C 170 150, 140 110, 105 78" stroke="#2F7A5B" stroke-width="5"/>
+    <path class="cm-l" d="M220 180 C 270 150, 300 110, 335 78" stroke="#315C66" stroke-width="3.5"/>
+    <path class="cm-l" d="M220 180 C 170 210, 140 250, 105 282" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="7 7"/>
+    <path class="cm-l" d="M220 180 C 270 210, 300 250, 335 282" stroke="#B4552F" stroke-width="2" stroke-dasharray="2 7"/>
+  </g>
+  <g>
+    <circle cx="105" cy="78" r="30" fill="#DDECE3" stroke="#2F7A5B" stroke-width="2"/>
+    <circle cx="335" cy="78" r="30" fill="#DCEEF1" stroke="#315C66" stroke-width="2"/>
+    <circle cx="105" cy="282" r="30" fill="#F1F4F7" stroke="#94A3B8" stroke-width="2"/>
+    <circle cx="335" cy="282" r="30" fill="#F9E6D7" stroke="#B4552F" stroke-width="2"/>
+  </g>
+  <g font-family="Inter Tight, system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="middle">
+    <text x="105" y="83" fill="#2F6347">4.6</text><text x="335" y="83" fill="#1F5F6B">3.8</text><text x="105" y="287" fill="#475569">2.9</text><text x="335" y="287" fill="#8A4B22">2.1</text>
+    <text x="105" y="32" fill="#243F4A">Impulsa</text><text x="335" y="32" fill="#243F4A">Sostiene</text><text x="105" y="338" fill="#243F4A">Neutral</text><text x="335" y="338" fill="#243F4A">Drena</text>
+  </g>
+  <circle class="cm-you" cx="220" cy="180" r="44" fill="#243F4A"/>
+  <circle cx="220" cy="180" r="54" fill="none" stroke="#243F4A" stroke-opacity=".15" stroke-width="8"/>
+  <text x="220" y="187" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-size="24" fill="#fff">Tú</text>
+</svg>
+<style>
+  .cmap{display:block;width:100%;height:auto}
+  @media (prefers-reduced-motion:no-preference){
+    .cm-l{stroke-dashoffset:0}
+    .cm-you{transform-box:fill-box;transform-origin:center;animation:cm-breathe 6s ease-in-out infinite}
+  }
+  @keyframes cm-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+</style>

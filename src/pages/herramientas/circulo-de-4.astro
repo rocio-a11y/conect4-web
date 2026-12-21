@@ -10,27 +10,28 @@ const preguntas = [
 ];
 ---
 <Base title="Mapa de tu Círculo de 4 · Conect4" description="Evalúa a las cuatro personas más cercanas a ti y descubre qué relaciones te impulsan, te sostienen o te drenan.">
-<section class="sec" style="padding-top:72px">
+<section class="sec tool-page" style="padding-top:56px">
   <div class="wrap" style="max-width:880px">
+    <nav aria-label="Ruta" class="crumbs"><a href="/">Inicio</a> <span aria-hidden="true">/</span> <a href="/#herramientas">Herramientas</a> <span aria-hidden="true">/</span> <span aria-current="page">Círculo de 4</span></nav>
     <p class="eyebrow">Herramienta gratuita</p>
     <h1 style="margin:0;font-size:clamp(44px,6vw,72px);line-height:1">El Mapa de tu Círculo de 4.</h1>
-    <p class="lead">Piensa en las cuatro personas con quienes más convives hoy: pareja, familia, amistades, trabajo. Responde con honestidad; nadie más verá tus respuestas.</p>
+    <p class="lead" style="margin-top:24px">Piensa en las cuatro personas con quienes más convives hoy: pareja, familia, amistades, trabajo. Responde con honestidad; nadie más verá tus respuestas.</p>
 
     <form id="c4" style="margin-top:40px;display:flex;flex-direction:column;gap:28px">
-      <fieldset style="border:1px solid var(--line);border-radius:14px;padding:24px">
-        <legend style="padding:0 8px;font-weight:600">1. Tus 4 personas</legend>
+      <fieldset class="step">
+        <legend>1. Tus 4 personas</legend>
         <div class="row" style="gap:14px">
           {[1,2,3,4].map(i => <div class="field"><label for={`p${i}`}>Persona {i}</label><input id={`p${i}`} name={`p${i}`} required maxlength="40" placeholder="Nombre o apodo"></div>)}
         </div>
       </fieldset>
 
-      {[1,2,3,4].map(i => <fieldset class="persona" data-i={i} style="border:1px solid var(--line);border-radius:14px;padding:24px">
-        <legend style="padding:0 8px;font-weight:600"><span>{i + 1}.</span> <span class="pname">Persona {i}</span></legend>
+      {[1,2,3,4].map(i => <fieldset class="persona step" data-i={i}>
+        <legend><span>{i + 1}.</span> <span class="pname">Persona {i}</span></legend>
         {preguntas.map(([k,q,lo,hi]) => <div style="margin:14px 0 22px">
           <p style="margin:0 0 10px;font-size:16px">{q}</p>
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
             <span class="note" style="min-width:90px">{lo}</span>
-            {[1,2,3,4,5].map(v => <label style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #343B4D;border-radius:50%;cursor:pointer" class="dot"><input class="sr" type="radio" name={`q${i}_${k}`} value={v} required><span>{v}</span></label>)}
+            {[1,2,3,4,5].map(v => <label class="dot"><input class="sr" type="radio" name={`q${i}_${k}`} value={v} required><span>{v}</span></label>)}
             <span class="note">{hi}</span>
           </div>
         </div>)}
@@ -43,20 +44,20 @@ const preguntas = [
       <p class="eyebrow">Tu resultado</p>
       <h2 class="h2" id="res-title">Tu Círculo de 4</h2>
       <p class="lead" id="res-lead"></p>
-      <div style="background:var(--night2);border:1px solid var(--line);border-radius:18px;padding:24px;margin:24px 0">
+      <div class="panel" style="background:linear-gradient(160deg,#F7FAFB,#fff);padding:24px;margin:24px 0">
         <svg id="map" viewBox="0 0 400 320" style="width:100%;max-width:560px;display:block;margin:0 auto" role="img" aria-label="Mapa de tus cuatro relaciones"></svg>
       </div>
       <ul id="list" style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px"></ul>
 
-      <div class="light" style="margin-top:40px;border-radius:16px;padding:28px">
-        <h3 class="serif" style="margin:0 0 8px;font-size:32px;font-weight:400">Recibe tu reporte completo</h3>
-        <p style="margin:0 0 18px;color:var(--ink2);line-height:1.55">Te enviamos por correo qué hacer con cada relación y un ejercicio para esta semana.</p>
+      <div class="lead-box">
+        <h3 class="serif" style="margin:0 0 8px;font-size:32px">Recibe tu reporte completo</h3>
+        <p style="margin:0 0 18px;color:var(--muted);line-height:1.55">Te enviamos por correo qué hacer con cada relación y un ejercicio para esta semana.</p>
         <!-- TODO: conectar a la herramienta de correo (MailerLite, Brevo, etc.). Solo se envía el correo, nunca los nombres. -->
         <form id="lead" class="row" style="gap:12px" action="#" method="post">
           <label for="email" class="sr">Tu correo</label>
-          <input id="email" name="email" type="email" required placeholder="Tu correo" style="flex:1 1 260px;background:#fff;color:var(--night);border-color:#CFC7B6">
-          <button class="btn" type="submit" style="background:var(--night);color:var(--cream)!important">Enviarme el reporte</button>
-          <label class="note" style="flex-basis:100%;color:var(--ink2);display:flex;gap:8px;align-items:flex-start"><input type="checkbox" required style="margin-top:3px"> Acepto el <a href="/privacidad">aviso de privacidad</a> y recibir correos de Conect4.</label>
+          <input id="email" name="email" type="email" required placeholder="Tu correo" style="flex:1 1 260px">
+          <button class="btn" type="submit">Enviarme el reporte</button>
+          <label class="note" style="flex-basis:100%;display:flex;gap:8px;align-items:flex-start"><input type="checkbox" required style="margin-top:3px"> Acepto el <a href="/privacidad">aviso de privacidad</a> y recibir correos de Conect4.</label>
         </form>
         <p id="lead-ok" hidden style="margin:12px 0 0;font-weight:600">Gracias. El envío del reporte por correo estará disponible muy pronto.</p>
       </div>
@@ -65,17 +66,22 @@ const preguntas = [
   </div>
 </section>
 <style>
-  .dot:has(input:checked){background:var(--gold);color:var(--night);border-color:var(--gold);font-weight:600}
-  .dot:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
-  .dot{position:relative}
-  .dot:hover{border-color:var(--gold)}
+  .crumbs{font-size:14px;color:var(--muted);margin-bottom:40px}
+  .crumbs a{color:var(--muted)}
+  .step{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px;box-shadow:var(--shadow-sm)}
+  .step legend{padding:6px 14px;font-weight:600;background:var(--mente);color:var(--mente-ink);border-radius:var(--r-pill);font-size:15px}
+  .dot{position:relative;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--line-strong);border-radius:50%;cursor:pointer;background:#fff;transition:background .15s,border-color .15s,transform .15s}
+  .dot:has(input:checked){background:var(--primary);color:#fff;border-color:var(--primary);font-weight:600}
+  .dot:has(input:focus-visible){outline:2px solid var(--primary);outline-offset:2px}
+  .dot:hover{border-color:var(--primary);transform:scale(1.06)}
+  .lead-box{margin-top:40px;border-radius:var(--r-lg);padding:32px;background:radial-gradient(500px 240px at 100% 0,var(--mente),transparent 70%),var(--bg-soft);border:1px solid var(--line)}
 </style>
 <script>
   const CATS = [
-    { min: 4.2, key: 'Impulsa', color: '#D7B46A', text: 'Te impulsa a crecer. Cuida esta relación y dale tiempo de calidad.' },
-    { min: 3.4, key: 'Sostiene', color: '#B89A58', text: 'Te sostiene. Es una base sana; busquen retos o proyectos en común.' },
-    { min: 2.6, key: 'Neutral', color: '#8B93A3', text: 'Es neutral. Pregúntate cuánto tiempo le das y si es el que quieres darle.' },
-    { min: 0,   key: 'Drena',   color: '#C26A4A', text: 'Te drena. Considera poner límites claros o tomar algo de distancia.' },
+    { min: 4.2, key: 'Impulsa', color: '#2F7A5B', text: 'Te impulsa a crecer. Cuida esta relación y dale tiempo de calidad.' },
+    { min: 3.4, key: 'Sostiene', color: '#315C66', text: 'Te sostiene. Es una base sana; busquen retos o proyectos en común.' },
+    { min: 2.6, key: 'Neutral', color: '#64748B', text: 'Es neutral. Pregúntate cuánto tiempo le das y si es el que quieres darle.' },
+    { min: 0,   key: 'Drena',   color: '#B4552F', text: 'Te drena. Considera poner límites claros o tomar algo de distancia.' },
   ];
   const cat = (s: number) => CATS.find(c => s >= c.min)!;
   const form = document.getElementById('c4') as HTMLFormElement;
@@ -106,15 +112,15 @@ const preguntas = [
       const w = 1 + (p.score - 1) * 1.2;
       svg += `<line x1="200" y1="160" x2="${x}" y2="${y}" stroke="${p.c.color}" stroke-width="${w.toFixed(1)}" ${p.c.key === 'Drena' ? 'stroke-dasharray="3 6"' : p.c.key === 'Neutral' ? 'stroke-dasharray="6 6"' : ''}/>`;
     });
-    svg += `<polygon points="236,160 218,191 182,191 164,160 182,129 218,129" fill="#F0EBE1"/><text x="200" y="166" text-anchor="middle" font-size="16" font-weight="600" fill="#151A26" font-family="Inter Tight,sans-serif">Tú</text>`;
+    svg += `<polygon points="236,160 218,191 182,191 164,160 182,129 218,129" fill="#243F4A"/><text x="200" y="166" text-anchor="middle" font-size="16" font-weight="600" fill="#FFFFFF" font-family="Inter Tight,sans-serif">Tú</text>`;
     people.forEach((p, j) => {
       const [x,y] = pos[j];
-      svg += `<circle cx="${x}" cy="${y}" r="28" fill="${p.c.color}"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-size="14" font-weight="600" fill="#151A26" font-family="Inter Tight,sans-serif">${p.score.toFixed(1)}</text><text x="${x}" y="${y + (y < 160 ? -38 : 48)}" text-anchor="middle" font-size="14" fill="#F0EBE1" font-family="Inter Tight,sans-serif">${esc(p.name)} · ${p.c.key}</text>`;
+      svg += `<circle cx="${x}" cy="${y}" r="28" fill="${p.c.color}"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-size="14" font-weight="600" fill="#FFFFFF" font-family="Inter Tight,sans-serif">${p.score.toFixed(1)}</text><text x="${x}" y="${y + (y < 160 ? -38 : 48)}" text-anchor="middle" font-size="14" font-weight="600" fill="#243F4A" font-family="Inter Tight,sans-serif">${esc(p.name)} · ${p.c.key}</text>`;
     });
     document.getElementById('map')!.innerHTML = svg;
     document.getElementById('list')!.innerHTML = people
       .sort((a,b) => b.score - a.score)
-      .map(p => `<li style="border:1px solid var(--line);border-radius:12px;padding:16px 18px"><strong style="color:${p.c.color}">${p.c.key}</strong> · ${esc(p.name)} <span class="note">(${p.score.toFixed(1)} de 5)</span><br><span style="color:var(--muted)">${p.c.text}</span></li>`).join('');
+      .map(p => `<li style="background:#fff;border:1px solid var(--line);border-left:4px solid ${p.c.color};border-radius:12px;padding:16px 18px"><strong style="color:${p.c.color}">${p.c.key}</strong> · ${esc(p.name)} <span class="note">(${p.score.toFixed(1)} de 5)</span><br><span style="color:var(--muted)">${p.c.text}</span></li>`).join('');
     document.getElementById('res-title')!.textContent = `El promedio de tu círculo: ${avg.toFixed(1)} de 5`;
     document.getElementById('res-lead')!.textContent = avg >= 3.8
       ? 'Tu círculo cercano te ayuda a crecer. El reto es cuidarlo y seguir sumando personas así.'
